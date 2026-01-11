@@ -1,10 +1,15 @@
 from django.db import models
+from django.core.validators import MinValueValidator
 
 class Shipment(models.Model):
-    tracking_number = models.CharField(max_length=20)
+    tracking_number = models.CharField(max_length=20, unique=True)
     origin = models.CharField(max_length=256)
     destination = models.CharField(max_length=256)
-    weight_kg = models.DecimalField(max_digits=15, decimal_places=2)
+    weight_kg = models.DecimalField(
+        max_digits=15,
+        decimal_places=2,
+        validators=[MinValueValidator(0.01, message="Weight must be greater than zero.")],
+    )
 
     PENDING ="PENDING"
     IN_TRANSIT = "IN_TRANSIT"
