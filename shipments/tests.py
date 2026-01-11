@@ -286,6 +286,17 @@ class ShipmentAPITestCase(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
 
+    def test_create_shipment_same_tracking_number(self):
+        data = {
+            "tracking_number": "TRACK001",
+            "origin": "A",
+            "destination": "B",
+            "weight_kg": "0.01",
+        }
+
+        response = self.client.post(self.list_url, data)
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+    
     def test_create_shipment_negative_weight(self):
         data = {
             "tracking_number": "TRACK008",
@@ -296,6 +307,7 @@ class ShipmentAPITestCase(APITestCase):
 
         response = self.client.post(self.list_url, data)
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
 
     def test_create_shipment_zero_weight(self):
         data = {
